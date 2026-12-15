@@ -21,8 +21,8 @@
 		qcom,mdss-dsi-dma-trigger = "trigger_sw";
 		qcom,mdss-dsi-mdp-trigger = "none";
 		qcom,mdss-dsi-reset-sequence = <0 11>, <1 6>, <0 5>, <1 11>;
-		qcom,mdss-pan-physical-width-dimension = <727>;
-		qcom,mdss-pan-physical-height-dimension = <1575>;
+		qcom,mdss-pan-physical-width-dimension = <73>;
+		qcom,mdss-pan-physical-height-dimension = <158>;
 
 		qcom,mdss-dsi-tx-eot-append;
 		qcom,mdss-dsi-lp11-init;
