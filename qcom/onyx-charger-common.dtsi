@@ -519,6 +519,7 @@
 &mca_charger_thermal
 {
 	status = "ok";
+	#cooling-cells = <2>;
 	/* 5v_in 9v_in 5v_ichg 9v_ichg div1_single div1_multi div2_single div2_multi div4_single div4_multi*/
 	wired_thermal = <
 	1900 1500 1900 3000 13500 13500 13500 13500 13500 13500 /* level 1 */
