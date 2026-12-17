@@ -113,6 +113,45 @@
 			"60", "65535", "2", "2", "0", "4100", "230", "null";
 	};
 
+	mca_buckchg_jeita_second_para: mca_buckchg_jeita_second_para {
+		volt_para1 =
+			"4200", "670",
+			"4500", "450";
+		volt_para2 =
+			"4200", "900",
+			"4500", "670";
+		volt_para3 =
+			"4200", "1350",
+			"4500", "900";
+		/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, vterm, iterm volt_para_name */
+		jeita_para =
+			"-65535", "-9", "0", "2", "0", "4500", "362", "null",
+			"-9", "0", "1", "2", "664", "4500", "362", "para_n10_0",
+			"0", "5", "1", "1", "1387", "4500", "362", "para_0_5",
+			"5", "10", "1", "1", "2111", "4500", "362", "para_5_10",
+			"10", "15", "1", "1", "7235", "4500", "362", "null",
+			"15", "35", "1", "1", "8682", "4480", "362", "null",
+			"35", "40", "1", "1", "8622", "4470", "362", "null",
+			"40", "48", "1", "0", "8622", "4460", "362", "null",
+			"48", "55", "2", "2", "3558", "4100", "362", "null",
+			"55", "65535", "2", "2", "0", "4100", "362", "null";
+		para_n10_0 =
+			"4500", "664";
+		para_0_5 =
+			"4200", "1387",
+			"4500", "1085";
+		para_5_10 =
+			"4200", "2111",
+			"4500", "1447";
+		jeita_para_ffc =
+			"15", "20", "2", "1", "12250", "4550", "1592", "null",
+			"20", "35", "1", "2", "15600", "4550", "2026", "null",
+			"35", "40", "2", "1", "15600", "4550", "2894", "null",
+			"40", "48", "1", "0", "15600", "4550", "3835", "null",
+			"48", "55", "2", "2", "3618", "4060", "362", "null",
+			"55", "65535", "2", "2", "0", "4060", "362", "null";
+	};
+
 	mca_strategy_buckchg_class: mca_strategy_buckchg_class {
 		compatible = "mca,strategy_buckchg";
 		allow_start_ffc_batt_soc_thr = <95>;
@@ -144,6 +183,8 @@
 
 		/* 0: No CP, 1: OVP before CP, 2: OVP before PMIC */
 		vusb_ovp_location = <1>;
+		drop_fv_cycle = <301>;
+		support_pps_100w = <0>;
 
 		//pps&pd_verify, other
 		rev_req_vadp = <9000 9000>;
@@ -196,6 +237,18 @@
 		qc3p5_taper_vol_hys = <20>;
 		pps_taper_vol_hys = <5>;
 		quick_chg_fv_hys = <1>;
+		drop_fv_cycle = <301>;
+		drop_fv_value = <20>;
+		non_mi_pps_max_curr = <4500 11000 17600>;
+		anti-overvoltage-strategy = <0>;
+		drop_fcc_para =
+			"300", "0", "400", "500",
+			"800", "1000", "65535", "1500";
+		enable_cp_para =
+			"300", "70", "90", "800",
+			"90", "85", "1200", "200",
+			"80", "65535", "250", "70";
+		curr_terminate_section = <2000>;
 
 		support_cp_vfc = <0>;
 		vfc_iout_fsw_map =
@@ -277,6 +330,8 @@
 			"100", "150", "65",
 			"350", "150", "80",
 			"2147483647", "150", "100";
+		drop_fv_cycle = <301>;
+		support_new_soc_smooth;
 	};
 
 
@@ -651,7 +706,33 @@
 		cell_type = <1>;
 		status = "disabled";
 		enable_fv_dec_by_cc = <0>;
-		support_csd = <0>;
+		smart_bypass_support = <0>;
+		smart_bypass_entry_soc = <5>;
+		smart_bypass_high_lmt_cfg = <
+			0xffffff9c 150 5 5 3000
+			151 200 5 5 2500
+			201 250 5 5 2000
+			251 300 5 5 1500
+			301 370 5 5 1000
+			371 800 5 5 1000
+		>;
+		smart_bypass_med_lmt_cfg = <
+			0xffffff9c 150 5 5 17600
+			151 200 5 5 17600
+			201 250 5 5 17600
+			251 300 5 5 8000
+			301 370 5 5 5000
+			371 800 5 5 2000
+		>;
+		smart_bypass_low_lmt_cfg = <
+			0xffffff9c 150 5 5 17600
+			151 200 5 5 17600
+			201 250 5 5 17600
+			251 300 5 5 9000
+			301 370 5 5 6000
+			371 800 5 5 3000
+		>;
+		support_csd_2p0 = <0>;
 	};
 
 	soc_limit: soc_limit {
