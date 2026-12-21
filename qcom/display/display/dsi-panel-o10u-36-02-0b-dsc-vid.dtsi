@@ -75,6 +75,7 @@
 		qcom,mdss-dsi-pan-fps-update =
 			"dfps_immediate_porch_mode_vfp";
 		qcom,dsi-supported-dfps-list = <120 90 60>;
+		qcom,dsi-dyn-clk-enable;
 
 		qcom,mdss-dsi-display-timings {
 			timing@0 {
@@ -82,6 +83,7 @@
 				#include "dsi-panel-o10u-36-02-0b-dsc-video-common.dtsi"
 				cell-index = <0>;
 				qcom,mdss-dsi-panel-framerate = <120>;
+				qcom,dsi-dyn-clk-list = <1110990000>;
 				//qcom,dsi-mode-te-width-us = <245>;
 
 				qcom,mdss-dsi-on-command = [
