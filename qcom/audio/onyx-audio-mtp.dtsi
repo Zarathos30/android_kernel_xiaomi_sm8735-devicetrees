@@ -290,6 +290,13 @@
         compatible = "qcom,fsa4480-i2c";
         reg = <0x42>;
         status = "ok";
+        mode-switch;
+
+        port {
+            fsa4480_mux: endpoint {
+                remote-endpoint = <&ucsi_audio_mux>;
+            };
+        };
     };
     sih6887_haptic@6B {
         compatible = "silicon,sih_haptic_688X";
@@ -371,4 +378,18 @@
 
 &wcd_usbss {
     status = "disabled";
+};
+
+&ucsi {
+    connector {
+        ports {
+            port@1 {
+                reg = <1>;
+
+                ucsi_audio_mux: endpoint {
+                    remote-endpoint = <&fsa4480_mux>;
+                };
+            };
+        };
+    };
 };
