@@ -54,6 +54,7 @@
 		cycle_th = <400>;
 		cycle_step = <50>;
 		resistance-id = <100000>;
+		support_new_soc_smooth;
 		status = "ok";
 	};
 
